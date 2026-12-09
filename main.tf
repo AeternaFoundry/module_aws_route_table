@@ -26,5 +26,14 @@ resource "aws_route_table" "route_tables" {
       vpc_peering_connection_id  = route.value.vpc_peering_connection_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
